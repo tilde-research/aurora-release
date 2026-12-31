@@ -8,8 +8,8 @@ from polar import polar
 def _solve_row_norm_multipliers(U, r, b, max_iter=20, eps=1e-7):
     """Approximately solve (r I - P ∘ P) λ = b, where P = U U^T."""
     # Stabilize the CG operator. This is a regularized approximate solve.
-    h_sq = U.pow(2).sum(dim=-1).pow(2)
-    reg = (h_sq.max() - r + 1e-3).clamp_min(0.0).item()
+    h = U.pow(2).sum(dim=-1)
+    reg = (h.max() - r + 1e-3).clamp_min(0.0).item()
     r_eff = r + reg
 
     def matvec(v):
